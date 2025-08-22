@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analizador de Texto</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="cadenas.js" defer></script>
+  <style>
+    :root {
+      --color-primario: #FFCF15;
+      --color-secundario: #00477A;
+      --color-fondo: #f9f9f9;
+      --color-texto: #333;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header, footer {
+      background-color: var(--color-secundario);
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .input-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input[type="text"] {
+      padding: 0.75rem;
+      font-size: 1rem;
+      border: 2px solid var(--color-secundario);
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: var(--color-primario);
+      border: none;
+      padding: 0.75rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e6b800;
+    }
+
+    .results {
+      margin-top: 1.5rem;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      border-radius: 5px;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔍 Analizador de Texto</h1>
+  </header>
+
+  <main>
+    <section class="input-section">
+      <label for="texto">Ingresa tu texto:</label>
+      <input type="text" id="texto" placeholder="Escribe algo aquí..." />
+      <button onclick="analizarTexto()">Analizar</button>
+    </section>
+
+    <div class="results" id="resultados">
+      <p><strong>Vocales:</strong> —</p>
+      <p><strong>Palabras:</strong> —</p>
+      <p><strong>Caracteres:</strong> —</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 - Desarrollado con 💛 y 💙</p>
+  </footer>
+
+  <script>
+    function analizarTexto() {
+      const texto = document.getElementById("texto").value;
+      const resultados = document.getElementById("resultados");
+
+      const numVocales = ContarVocales(texto);
+      const numPalabras = ContarPalabras(texto);
+      const numCaracteres = ContarCaracteres(texto);
+
+      resultados.innerHTML = `
+        <p><strong>Vocales:</strong> ${numVocales}</p>
+        <p><strong>Palabras:</strong> ${numPalabras}</p>
+        <p><strong>Caracteres:</strong> ${numCaracteres}</p>
+      `;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú de Ejercicios</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        h1 { text-align: center; color: #333; }
+        button { 
+            display: block; 
+            margin: 10px auto; 
+            padding: 10px 20px; 
+            font-size: 16px; 
+            cursor: pointer;
+            border: none;
+            background-color: #3498db;
+            color: white;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #2980b9; }
+        pre { 
+            background: white; 
+            padding: 10px; 
+            border: 1px solid #ccc; 
+            max-height: 300px; 
+            overflow-y: auto; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Menú de Ejercicios</h1>
+    <button onclick="decimalATodo()">1. Decimal a Binario/Octal/Hexadecimal</button>
+    <button onclick="sumaBinariosDecimal()">2. Sumar Binarios y mostrar en Decimal</button>
+    <button onclick="hexaBinarioYViceversa()">3. Hexadecimal ↔ Binario</button>
+    <button onclick="operacionesBinarias()">4. Operaciones con Binarios</button>
+    <button onclick="tablaMultiplicar()">5. Tabla de Multiplicar (while)</button>
+    <button onclick="sumaPares()">6. Suma de Pares 1-50</button>
+    <button onclick="sumaPrimos()">7. Suma de Primos 1-100</button>
+    <pre id="output"></pre>
+
+    <script>
+        const output = document.getElementById("output");
+
+        function mostrar(texto) {
+            output.textContent += texto + "\n";
+        }
+
+        function limpiar() {
+            output.textContent = "";
+        }
+
+        function decimalATodo() {
+            limpiar();
+            let decimal = parseInt(prompt("Ingrese un número decimal:"));
+            mostrar("Binario: " + decimal.toString(2));
+            mostrar("Octal: " + decimal.toString(8));
+            mostrar("Hexadecimal: " + decimal.toString(16).toUpperCase());
+        }
+
+        function sumaBinariosDecimal() {
+            limpiar();
+            let bin1 = prompt("Ingrese el primer número binario:");
+            let bin2 = prompt("Ingrese el segundo número binario:");
+            let suma = parseInt(bin1, 2) + parseInt(bin2, 2);
+            mostrar("Resultado en decimal: " + suma);
+        }
+
+        function hexaBinarioYViceversa() {
+            limpiar();
+            let hexa = prompt("Ingrese un número hexadecimal (sin 0x):");
+            mostrar("Binario: " + parseInt(hexa, 16).toString(2));
+            let binario = prompt("Ingrese un número binario:");
+            mostrar("Hexadecimal: " + parseInt(binario, 2).toString(16).toUpperCase());
+        }
+
+        function operacionesBinarias() {
+            limpiar();
+            let b1 = prompt("Ingrese el primer número binario:");
+            let b2 = prompt("Ingrese el segundo número binario:");
+            let n1 = parseInt(b1, 2);
+            let n2 = parseInt(b2, 2);
+
+            mostrar("Suma: " + (n1 + n2).toString(2));
+            mostrar("Resta: " + (n1 - n2).toString(2));
+            mostrar("Multiplicación: " + (n1 * n2).toString(2));
+            if (n2 !== 0) {
+                mostrar("División: " + Math.floor(n1 / n2).toString(2));
+            } else {
+                mostrar("División: Error, división por cero.");
+            }
+        }
+
+        function tablaMultiplicar() {
+            limpiar();
+            let num = parseInt(prompt("Ingrese un número para su tabla de multiplicar:"));
+            let i = 1;
+            while (i <= 10) {
+                mostrar(num + " x " + i + " = " + (num * i));
+                i++;
+            }
+        }
+
+        function sumaPares() {
+            limpiar();
+            let suma = 0;
+            for (let i = 1; i <= 50; i++) {
+                if (i % 2 === 0) suma += i;
+            }
+            mostrar("Suma de pares entre 1 y 50: " + suma);
+        }
+
+        function esPrimo(num) {
+            if (num < 2) return false;
+            for (let j = 2; j <= Math.sqrt(num); j++) {
+                if (num % j === 0) return false;
+            }
+            return true;
+        }
+
+        function sumaPrimos() {
+            limpiar();
+            let suma = 0;
+            for (let i = 1; i <= 100; i++) {
+                if (esPrimo(i)) suma += i;
+            }
+            mostrar("Suma de primos entre 1 y 100: " + suma);
+        }
+    </script>
+</body>
+</html>

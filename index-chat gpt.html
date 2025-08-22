@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Página de Algoritmos</title>
+    <style>
+        :root {
+            --color-primario: #FFCF15;
+            --color-secundario: #00477A;
+            --color-texto: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--color-secundario);
+            color: var(--color-texto);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        button {
+            background-color: var(--color-primario);
+            color: var(--color-secundario);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #e6ba12; /* tono más oscuro */
+        }
+
+        footer {
+            background-color: var(--color-secundario);
+            color: var(--color-texto);
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            button {
+                width: 100%;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Bienvenido a Mis Algoritmos</h1>
+    </header>
+
+    <main>
+        <button onclick="mi_primer_algoritmo()">Ejecutar mi primer algoritmo</button>
+        <input id="decimal" type="number" placeholder="Ingresa un decimal" />
+        <button onclick="decimalABinario(Number(document.getElementById('decimal').value))">
+  Convertir a binario
+</button>
+    </main>
+
+    <footer>
+        &copy; 2025 - Desarrollado por Miguel Angel Castedo
+    </footer>
+
+    <!-- Archivo externo con tus funciones -->
+    <script src="aprendiendo.js"></script>
+</body>
+</html>
